@@ -139,6 +139,21 @@ The Hachibitto HB-8 Fantasy Console :
 
 Version History :
 -----------------------
+Version 2.2b - 01-Dec-2026 by wavemotion-dave
+* Light Frameskip (mainly for DS-Lite) is now every other frame for smoother visuals (was doing 2 on, 2 off but it can cause some games to look choppy)
+
+Version 2.2a - 30-Nov-2026 by wavemotion-dave
+* Hotfix for color problem on MSX2+ scrolling games.
+* Improved Screen 6 render so we don't go through he scroll path when showing non-scrolling screens.
+* Moved one Screen 4 helper function into ITCM for improved performance.
+* Moved Kanji font into WRAM on the DSi
+
+Version 2.2 - 29-Nov-2026 by wavemotion-dave
+* Panasonic 'Turbo' mode (5.18MHz) selected by IO port now supported (only 2 known games take advantage)
+* Reworked the CommitLine() to perform a 64-bit operation to maximize throughput and gain almost 8% rendering speed.
+* Reworked Screen 8 memcpy to be hand-tuned ARM assembly for maximum speed (Screen 8 improved 1-2 fps).
+* Reworked Screen 7 rendering to avoid the deference of the config structure on every byte - improves throughput (Screen 7 improved 4-5 fps).
+
 Version 2.1 - 21-Nov-2026 by wavemotion-dave
 * DS-Lite/Phat now support games up to 1.2MB (Lilly's Saga and Brunilda now playable) along with lightweight MSX-MUSIC (enabled for a half-dozen games but you can experiment).
 * Added Z80 write-side special page caching for improved performance (2 frames).
