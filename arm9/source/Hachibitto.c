@@ -2878,7 +2878,7 @@ ITCM_CODE void irqVBlank(void)
 // --------------------------------------------------------------------------------
 #define BANK_RAM_SIZE     (512 * 1024)
 
-#define NWRAM_BASE        0x03000000u
+#define HACHIBITTO_NWRAM_BASE        0x03000000u
 #define NWRAM_SLOT_SIZE   0x8000u          /* 32K per B/C slot   */
 #define NWRAM_HALF_SIZE   0x40000u         /* 256K = B or C      */
 
@@ -2896,7 +2896,7 @@ ITCM_CODE void irqVBlank(void)
 /* Range reg: start (bits 3-11) / image size (12-13) / end (19-28), 32K units */
 static inline u32 nwRange256K(u32 base)
 {
-    u32 start = (base - NWRAM_BASE) / NWRAM_SLOT_SIZE;
+    u32 start = (base - HACHIBITTO_NWRAM_BASE) / NWRAM_SLOT_SIZE;
     u32 end   = start + NWRAM_HALF_SIZE / NWRAM_SLOT_SIZE;
     return (start << 3) | (3u << 12) | (end << 19);   /* 3 = 256K, slots 0-7 */
 }
@@ -2906,8 +2906,8 @@ static inline u32 nwRange256K(u32 base)
 static bool nwAOverlaps(u32 base, u32 size)
 {
     u32 v      = NW_MBK6_A_RANGE;
-    u32 aStart = NWRAM_BASE + (((v >> 4)  & 0x0FF) << 16);
-    u32 aEnd   = NWRAM_BASE + (((v >> 20) & 0x1FF) << 16);
+    u32 aStart = HACHIBITTO_NWRAM_BASE + (((v >> 4)  & 0x0FF) << 16);
+    u32 aEnd   = HACHIBITTO_NWRAM_BASE + (((v >> 20) & 0x1FF) << 16);
     return aStart < base + size && aEnd > base;
 }
 
@@ -2953,7 +2953,7 @@ static void *nwramMap512K(void)
     u32 savedBr = NW_MBK7_B_RANGE, savedCr = NW_MBK8_C_RANGE;
     for (int i = 0; i < 8; i++) { savedB[i] = NW_MBK_B_SLOTS[i]; savedC[i] = NW_MBK_C_SLOTS[i]; }
 
-    for (u32 base = NWRAM_BASE; base + BANK_RAM_SIZE <= 0x04000000u; base += BANK_RAM_SIZE) {
+    for (u32 base = HACHIBITTO_NWRAM_BASE; base + BANK_RAM_SIZE <= 0x04000000u; base += BANK_RAM_SIZE) {
         if (nwAOverlaps(base, BANK_RAM_SIZE)) continue;
 
         /* 1. assign all 16 physical banks to ARM9, bank i -> offset i */

@@ -7,7 +7,7 @@ BlocksDS adapter uses BlocksDS 1.25.0 and Wonderful GCC 16.2.0:
 sh tests/run-argv-tests.sh
 python3 tools/build_blocksds.py --clean --jobs 4
 # Commit source changes before preparing an identified release.
-python3 tools/build_release.py --tag v2.1-argv.1 --skip-build
+python3 tools/build_release.py --tag v2.2b-argv.1 --skip-build
 ```
 
 `tools/release-dependencies.json` identifies checksum-pinned SDK, libnds, Maxmod
@@ -44,9 +44,11 @@ DSi-mode emulator; disk boot, saves, performance and physical-console behavior
 remain unverified. Keep checking the physical 32 KiB ITCM limit after changes;
 the build adapter does not enlarge linker memory limits.
 
-## Upstream 2.1 compatibility
+## Upstream 2.2b compatibility
 
-This argv release includes upstream 2.1.
+This argv release includes upstream 2.2b. It uses two previously reserved
+save-state fields for FM-PAC register values. Restoring 2.1 states in 2.2b has
+not been verified.
 The save-state version is `0x0019`: states from 1.9 (`0x0016`) and 2.0 (`0x0017`)
 cannot load. Cartridge `.srm` saves are separate. Keep older states if you need
 to return to an older emulator; do not overwrite them with new snapshots.
